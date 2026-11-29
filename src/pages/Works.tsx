@@ -36,6 +36,7 @@ const projects: Project[] = [
     link: "https://quickwash-ai-office.vercel.app/?mode=manual",
     demoLink: "https://quickwash-ai-office.vercel.app/?mode=manual",
     autoDemoLink: "https://quickwash-ai-office.vercel.app/?mode=demo",
+    image: "/quickwash-office.jpg",
     gradient: "from-cyan-500 to-blue-600",
     category: "AI & Web Scraping",
   },
