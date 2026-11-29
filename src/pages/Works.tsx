@@ -21,6 +21,7 @@ type Project = {
   mechanism?: string[]
   localDemo?: string
   demoLink?: string
+  autoDemoLink?: string
   repository?: string
   deploymentNote?: string
 }
@@ -30,8 +31,11 @@ const categories: Category[] = ["All", "Healthcare", "E-Commerce", "SaaS & Admin
 const projects: Project[] = [
   {
     title: "Quick Wash AI Virtual Office",
-    description: "A virtual office of dedicated AI agents for Quick Wash: a manager agent receives incoming requests and routes them to customer service, orders, and delivery agents. Users can see what each agent is working on and chat with any of them. Demo in progress.",
+    description: "A virtual car-wash office with 4 AI agents handling customer messages together: Sara (operations manager) reads each message and routes the work, Mona (bookings & pricing) records the booking and calculates the price, Karim (field teams) books the station slot or dispatches a team to the car, and Youssef (customer service) replies in Arabic or English based on the customer's language. A side panel shows each agent's decisions step by step, and bookings are saved to a real database.",
     technologies: ["AI Agents", "Multi-Agent Orchestration", "Next.js", "TypeScript"],
+    link: "https://quickwash-ai-office.vercel.app/?mode=manual",
+    demoLink: "https://quickwash-ai-office.vercel.app/?mode=manual",
+    autoDemoLink: "https://quickwash-ai-office.vercel.app/?mode=demo",
     gradient: "from-cyan-500 to-blue-600",
     category: "AI & Web Scraping",
   },
@@ -376,6 +380,7 @@ function ProjectCard({ project, featured = false }: { project: Project; featured
         {primaryHref && <a href={primaryHref} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex w-fit items-center gap-2 rounded-xl action-primary px-5 py-2.5 text-sm font-semibold">
           {t(demoHref ? project.demoLink ? "Try interactive demo" : "Explore local demo" : "Visit Website")}<ExternalLink className="h-4 w-4"/>
         </a>}
+        {project.autoDemoLink && <a href={project.autoDemoLink} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex w-fit items-center gap-2 text-sm font-semibold text-emerald-200 hover:underline">{t("Watch auto demo (under 2 min)")}<ExternalLink className="h-4 w-4"/></a>}
         {project.localDemo && !demoHref && <p className="mt-4 text-xs text-gray-400">{t("Interactive demo prepared locally; publication pending.")}</p>}
         {project.repository && (
           <a href={project.repository} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex w-fit items-center gap-2 text-xs text-emerald-200 hover:underline">{t(" View source on GitHub ")}<ExternalLink className="h-3 w-3" />
