@@ -29,6 +29,13 @@ const categories: Category[] = ["All", "Healthcare", "E-Commerce", "SaaS & Admin
 
 const projects: Project[] = [
   {
+    title: "Quick Wash AI Virtual Office",
+    description: "A virtual office of dedicated AI agents for Quick Wash: a manager agent receives incoming requests and routes them to customer service, orders, and delivery agents. Users can see what each agent is working on and chat with any of them. Demo in progress.",
+    technologies: ["AI Agents", "Multi-Agent Orchestration", "Next.js", "TypeScript"],
+    gradient: "from-cyan-500 to-blue-600",
+    category: "AI & Web Scraping",
+  },
+  {
     title: "Kleinanzeigen Deal Discovery",
     description: "A server-side pipeline that monitors giveaway listings around Mainz, filters unsuitable items, and evaluates resale opportunities with AI.",
     technologies: ["Python", "Flask", "BeautifulSoup", "curl-cffi", "MongoDB", "Groq", "Telegram API"],
